@@ -12,7 +12,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantClasses: Record<Variant, string> = {
-  default: "bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover",
+  default: "bg-primary text-primary-foreground hover:bg-primary-hover",
   secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/70",
   outline: "border border-border bg-white hover:bg-accent",
   ghost: "bg-transparent hover:bg-accent",
@@ -32,7 +32,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         className={cn(
-          "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all hover:-translate-y-px active:translate-y-0",
+          "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
           "disabled:pointer-events-none disabled:opacity-50",
           variantClasses[variant],

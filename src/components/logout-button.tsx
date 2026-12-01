@@ -18,7 +18,7 @@ export function LogoutButton({
       className={className}
       onClick={() => signOut({ callbackUrl: "/" })}
     >
-      <LogOut className="h-3.5 w-3.5" />
+      <LogOut className="h-4 w-4" />
       <span className={labelClassName}>Log Out</span>
     </Button>
   );

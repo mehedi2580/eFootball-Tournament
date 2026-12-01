@@ -112,7 +112,7 @@ export function GroupsPanel({
           {groups.map((g) => (
             <Card key={g.id}>
               <CardContent className="p-4">
-                <p className="mb-2 font-semibold">{g.name}</p>
+                <p className="mb-2 font-medium">{g.name}</p>
                 <ul className="space-y-1">
                   {g.participants.map((p) => (
                     <li key={p.id} className="text-sm text-muted-foreground">
@@ -146,7 +146,7 @@ export function GroupsPanel({
         open={confirmLock}
         onClose={() => setConfirmLock(false)}
         title="Lock groups & generate fixtures?"
-        description="Once locked, participants can't be randomly rearranged unless you reset the tournament."
+        description="Once locked, participants can't be randomly rearranged unless you reset the tournament"
       >
         <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <Button variant="outline" onClick={() => setConfirmLock(false)}>

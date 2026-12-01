@@ -123,12 +123,12 @@ export function KnockoutPanel({
       {bracket.champion && (
         <Card className="border-gold/50 bg-gold-soft">
           <CardContent className="flex items-center gap-3 p-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gold-light to-gold text-[#1A1200]">
-              <Trophy className="h-5 w-5" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold text-navy">
+              <Trophy className="h-4 w-4" />
             </div>
             <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Champion</p>
-              <p className="text-lg font-bold">{bracket.champion.name}</p>
+              <p className="text-xs font-medium text-muted-foreground">Champion</p>
+              <p className="text-lg font-medium">{bracket.champion.name}</p>
             </div>
           </CardContent>
         </Card>
@@ -161,7 +161,7 @@ export function KnockoutPanel({
 
       {!hasKnockout && qualifiers.length > 0 && (
         <div>
-          <h3 className="mb-2 font-semibold">Qualified participants</h3>
+          <h3 className="mb-2 font-medium">Qualified participants</h3>
           <div className="grid gap-2 sm:grid-cols-2">
             {qualifiers.map((q) => (
               <Card key={q.participantId}>
@@ -212,7 +212,7 @@ export function KnockoutPanel({
 
       {bracket.rounds.map((round) => (
         <div key={round.stage}>
-          <h3 className="mb-2 font-semibold">{stageLabel(round.stage)}</h3>
+          <h3 className="mb-2 font-medium">{stageLabel(round.stage)}</h3>
           <div className="space-y-2">
             {round.pairs.map((pair, idx) => {
               if (pair.bye && pair.p1) {
@@ -279,7 +279,7 @@ export function KnockoutPanel({
         open={confirmNext}
         onClose={() => setConfirmNext(false)}
         title={`Generate ${bracket.nextStageToGenerate ? stageLabel(bracket.nextStageToGenerate) : "next round"}?`}
-        description="Matches will be created from the winners of the current round."
+        description="Matches will be created from the winners of the current round"
       >
         <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <Button variant="outline" onClick={() => setConfirmNext(false)}>

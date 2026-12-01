@@ -93,7 +93,7 @@ export function FixturesList({
       </div>
 
       {filtered.length === 0 ? (
-        <EmptyState icon={<ListChecks className="h-8 w-8" />} title="No matches found" description="Try a different filter." />
+        <EmptyState icon={<ListChecks className="h-8 w-8" />} title="No matches found" description="Try a different filter" />
       ) : (
         <div className="grid gap-2 sm:grid-cols-2">
           {filtered.map((m) => (

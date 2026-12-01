@@ -32,7 +32,7 @@ export function ShareTournament({ code, name }: { code: string; name: string }) 
       <CopyButton value={code} label="Copy Code" />
       <CopyButton value={shareUrl} label="Copy Link" />
       <Button type="button" variant="secondary" size="sm" className="gap-1.5" onClick={handleNativeShare}>
-        <Share2 className="h-3.5 w-3.5" />
+        <Share2 className="h-4 w-4" />
         Share
       </Button>
     </div>

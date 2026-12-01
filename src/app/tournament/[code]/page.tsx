@@ -52,19 +52,19 @@ export default async function TournamentOverviewPage({ params }: { params: { cod
         <Card>
           <CardContent className="p-4">
             <p className="text-xs text-muted-foreground">Total Goals</p>
-            <p className="mt-1 text-2xl font-bold">{goalStats.totalGoals}</p>
+            <p className="mt-1 text-2xl font-medium tabular-nums">{goalStats.totalGoals}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
             <p className="text-xs text-muted-foreground">Goals / Match</p>
-            <p className="mt-1 text-2xl font-bold">{goalStats.goalsPerMatch}</p>
+            <p className="mt-1 text-2xl font-medium tabular-nums">{goalStats.goalsPerMatch}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
             <p className="text-xs text-muted-foreground">Top Scorer</p>
-            <p className="mt-1 text-2xl font-bold">
+            <p className="mt-1 text-2xl font-medium tabular-nums">
               {goalStats.topScorers[0] ? `${goalStats.topScorers[0].name} (${goalStats.topScorers[0].goals})` : "—"}
             </p>
           </CardContent>
@@ -74,12 +74,12 @@ export default async function TournamentOverviewPage({ params }: { params: { cod
       {champion && (
         <Card className="border-gold/50 bg-gold-soft">
           <CardContent className="flex items-center gap-3 p-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gold-light to-gold text-[#1A1200]">
-              <Trophy className="h-5 w-5" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold text-navy">
+              <Trophy className="h-4 w-4" />
             </div>
             <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Champion</p>
-              <p className="text-lg font-bold">{champion.name}</p>
+              <p className="text-xs font-medium text-muted-foreground">Champion</p>
+              <p className="text-lg font-medium">{champion.name}</p>
             </div>
           </CardContent>
         </Card>
@@ -88,7 +88,7 @@ export default async function TournamentOverviewPage({ params }: { params: { cod
       {tournament.groups.length > 0 && (
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Standings</h2>
+            <h2 className="text-lg font-medium">Standings</h2>
             <Link href={`/tournament/${tournament.uniqueCode}/standings`}>
               <Button variant="ghost" size="sm">
                 View all
@@ -102,7 +102,7 @@ export default async function TournamentOverviewPage({ params }: { params: { cod
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Recent Results</h2>
+            <h2 className="text-lg font-medium">Recent Results</h2>
             <Link href={`/tournament/${tournament.uniqueCode}/results`}>
               <Button variant="ghost" size="sm">
                 View all
@@ -110,7 +110,7 @@ export default async function TournamentOverviewPage({ params }: { params: { cod
             </Link>
           </div>
           {recentResults.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No results yet.</p>
+            <p className="text-sm text-muted-foreground">No results yet</p>
           ) : (
             <div className="space-y-2">
               {recentResults.map((m) => (
@@ -134,7 +134,7 @@ export default async function TournamentOverviewPage({ params }: { params: { cod
         </div>
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Upcoming Fixtures</h2>
+            <h2 className="text-lg font-medium">Upcoming Fixtures</h2>
             <Link href={`/tournament/${tournament.uniqueCode}/fixtures`}>
               <Button variant="ghost" size="sm">
                 View all
@@ -142,7 +142,7 @@ export default async function TournamentOverviewPage({ params }: { params: { cod
             </Link>
           </div>
           {upcoming.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No upcoming fixtures.</p>
+            <p className="text-sm text-muted-foreground">No upcoming fixtures</p>
           ) : (
             <div className="space-y-2">
               {upcoming.map((m) => (

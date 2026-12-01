@@ -13,7 +13,7 @@ export default async function TournamentGroupsPage({ params }: { params: { code:
       <EmptyState
         icon={<LayoutGrid className="h-8 w-8" />}
         title="Groups haven't been created yet"
-        description="Check back once the organizer randomizes and locks the groups."
+        description="Check back once the organizer randomizes and locks the groups"
       />
     );
   }
@@ -23,7 +23,7 @@ export default async function TournamentGroupsPage({ params }: { params: { code:
       {tournament.groups.map((g) => (
         <Card key={g.id}>
           <CardContent className="p-4">
-            <p className="mb-2 font-semibold">{g.name}</p>
+            <p className="mb-2 font-medium">{g.name}</p>
             <ul className="space-y-1">
               {g.groupParticipants.map((gp) => (
                 <li key={gp.id} className="text-sm text-muted-foreground">

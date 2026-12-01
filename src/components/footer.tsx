@@ -4,12 +4,12 @@ import { LogoutButton } from "@/components/logout-button";
 import { getCurrentUser } from "@/lib/session";
 
 const linkClass = "text-foreground/80 transition-colors hover:text-primary";
-const headingClass = "mb-3 text-xs font-bold uppercase tracking-[0.08em] text-muted-foreground";
+const headingClass = "mb-3 text-xs font-medium text-muted-foreground";
 
 export async function Footer() {
   const user = await getCurrentUser();
   return (
-    <footer className="mt-12 rounded-t-[28px] border-t border-border bg-white/70 backdrop-blur-lg">
+    <footer className="mt-12 rounded-t-[20px] border-t border-border bg-card">
       <div className="container-app py-10 sm:py-12">
         <div className="flex flex-col gap-8 sm:flex-row sm:justify-between">
           <div className="max-w-xs space-y-3">
@@ -87,7 +87,7 @@ export async function Footer() {
         </div>
         <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row">
           <p>&copy; {new Date().getFullYear()} eFootball Hub. All rights reserved.</p>
-          <p>Run your tournament like a pro.</p>
+          <p>Group stages, fixtures and brackets for eFootball tournaments</p>
         </div>
       </div>
     </footer>

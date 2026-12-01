@@ -42,7 +42,7 @@ export function MatchResultRow({
         <form action={formAction} className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <input type="hidden" name="matchId" value={match.id} />
           <div className="flex-1">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            <p className="text-xs font-medium text-muted-foreground">
               {label} · Match {String(match.matchNumber).padStart(2, "0")}
             </p>
             <div className="mt-1 flex items-center gap-2">

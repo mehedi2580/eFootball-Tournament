@@ -52,7 +52,7 @@ export function FixturesPanel({
       <EmptyState
         icon={<ListChecks className="h-8 w-8" />}
         title="Fixtures haven't been generated yet"
-        description="Randomize and lock groups in the Groups tab to automatically generate fixtures."
+        description="Randomize and lock groups in the Groups tab to automatically generate fixtures"
       />
     );
   }

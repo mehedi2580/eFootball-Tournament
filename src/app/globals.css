@@ -25,6 +25,9 @@
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
+    --warning: 38 92% 38%;
+    --warning-foreground: 0 0% 100%;
+
     --success: 160 84% 39%;
     --success-foreground: 0 0% 100%;
 
@@ -64,30 +67,11 @@
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes float-slow {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
   }
 }
 
@@ -100,38 +84,28 @@
   }
   /* Entrance motion for hero content; stagger with inline animation-delay. */
   .animate-fade-up {
-    animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: fade-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  /* Seamless infinite scroll; content must be two identical halves. */
-  .animate-marquee {
-    animation: marquee 30s linear infinite;
-  }
-  .animate-float-slow {
-    animation: float-slow 5s ease-in-out infinite;
-  }
-  /* Card hover lift (translate + soft shadow), used on feature, match and
-     tournament cards. */
+  /* Card hover: a quiet surface step (border + soft shadow), no lift. */
   .card-hover {
     transition:
-      transform 0.28s ease,
-      box-shadow 0.28s ease,
-      border-color 0.28s ease;
+      box-shadow 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.15s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .card-hover:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 18px 40px rgba(17, 24, 39, 0.1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
     border-color: rgba(24, 26, 44, 0.14);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-up,
-  .animate-marquee,
-  .animate-float-slow {
+  .animate-fade-up {
     animation: none;
   }
-  .card-hover,
-  .card-hover:hover {
-    transform: none;
-  }
+}
+
+/* One stroke weight for every lucide icon (lucide sets stroke-width as a
+   presentation attribute, which this CSS rule overrides). */
+.lucide {
+  stroke-width: 1.5;
 }

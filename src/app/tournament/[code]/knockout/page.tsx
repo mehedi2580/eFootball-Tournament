@@ -17,7 +17,7 @@ export default async function TournamentKnockoutPage({ params }: { params: { cod
       <EmptyState
         icon={<Swords className="h-8 w-8" />}
         title="Knockout stage hasn't started yet"
-        description="The top 2 from each group will qualify once all group matches are complete."
+        description="The top 2 from each group will qualify once all group matches are complete"
       />
     );
   }
@@ -43,12 +43,12 @@ export default async function TournamentKnockoutPage({ params }: { params: { cod
       {bracket.champion && (
         <Card className="border-gold/50 bg-gold-soft p-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gold-light to-gold text-[#1A1200]">
-              <Trophy className="h-5 w-5" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold text-navy">
+              <Trophy className="h-4 w-4" />
             </div>
             <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Champion</p>
-              <p className="text-lg font-bold">{bracket.champion.name}</p>
+              <p className="text-xs font-medium text-muted-foreground">Champion</p>
+              <p className="text-lg font-medium">{bracket.champion.name}</p>
             </div>
           </div>
         </Card>
@@ -56,7 +56,7 @@ export default async function TournamentKnockoutPage({ params }: { params: { cod
 
       {bracket.rounds.map((round) => (
         <div key={round.stage}>
-          <h2 className="mb-2 text-lg font-semibold">{stageLabel(round.stage)}</h2>
+          <h2 className="mb-2 text-lg font-medium">{stageLabel(round.stage)}</h2>
           <div className="grid gap-2 sm:grid-cols-2">
             {round.pairs.map((pair, idx) => {
               if (pair.bye && pair.p1) {

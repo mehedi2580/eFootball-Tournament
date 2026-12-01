@@ -45,7 +45,7 @@ export function ParticipantsPanel({
     <div className="space-y-4">
       {locked && (
         <p className="rounded-md bg-muted px-3 py-2 text-sm text-muted-foreground flex items-center gap-2">
-          <Lock className="h-3.5 w-3.5" /> Groups are locked. Reset the tournament from Settings to edit participants.
+          <Lock className="h-4 w-4" /> Groups are locked. Reset the tournament from Settings to edit participants.
         </p>
       )}
 
@@ -76,7 +76,7 @@ export function ParticipantsPanel({
       )}
 
       {participants.length === 0 ? (
-        <EmptyState icon={<Users className="h-8 w-8" />} title="No participants yet" description="Add players above to get started." />
+        <EmptyState icon={<Users className="h-8 w-8" />} title="No participants yet" description="Add players above to get started" />
       ) : (
         <div className="divide-y divide-border rounded-lg border border-border">
           {participants.map((p) => (

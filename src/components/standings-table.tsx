@@ -6,7 +6,7 @@ export function StandingsTable({ rows, highlightTop = 0 }: { rows: StandingsRow[
     <div className="overflow-x-auto rounded-lg border border-border">
       <table className="w-full min-w-[400px] text-sm sm:min-w-[560px]">
         <thead>
-          <tr className="border-b border-border bg-muted/50 text-xs uppercase text-muted-foreground">
+          <tr className="border-b border-border bg-muted/50 text-xs text-muted-foreground">
             <th className="px-2 py-2 text-left font-medium sm:px-3">#</th>
             <th className="px-2 py-2 text-left font-medium sm:px-3">Player</th>
             <th className="px-1 py-2 text-center font-medium sm:px-2">P</th>
@@ -39,13 +39,13 @@ export function StandingsTable({ rows, highlightTop = 0 }: { rows: StandingsRow[
               <td className="px-1 py-2 text-center tabular-nums sm:px-2">
                 {r.goalDifference > 0 ? `+${r.goalDifference}` : r.goalDifference}
               </td>
-              <td className="px-2 py-2 text-center text-base font-bold tabular-nums sm:px-3">{r.points}</td>
+              <td className="px-2 py-2 text-center text-base font-medium tabular-nums sm:px-3">{r.points}</td>
             </tr>
           ))}
           {rows.length === 0 && (
             <tr>
               <td colSpan={10} className="px-3 py-6 text-center text-muted-foreground">
-                No standings yet.
+                No standings yet
               </td>
             </tr>
           )}

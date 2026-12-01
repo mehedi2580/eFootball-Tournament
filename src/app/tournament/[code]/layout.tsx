@@ -48,7 +48,7 @@ export default async function PublicTournamentLayout({
       <div className="flex min-h-screen flex-col">
         <Navbar />
         <main className="container-app flex flex-1 flex-col items-center justify-center py-24 text-center">
-          <h1 className="text-xl font-semibold">This tournament is private</h1>
+          <h1 className="text-xl font-medium">This tournament is private</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             The organizer has not made this tournament publicly visible.
           </p>
@@ -72,7 +72,7 @@ export default async function PublicTournamentLayout({
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-2xl font-bold tracking-tight">{tournament.name}</h1>
+                  <h1 className="text-2xl font-medium tracking-tight">{tournament.name}</h1>
                   <StatusBadge status={tournament.status} />
                 </div>
                 {tournament.description && (

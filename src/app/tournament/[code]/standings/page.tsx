@@ -15,7 +15,7 @@ export default async function TournamentStandingsPage({ params }: { params: { co
       <EmptyState
         icon={<BarChart3 className="h-8 w-8" />}
         title="Standings aren't available yet"
-        description="Standings will appear once groups are created and matches are played."
+        description="Standings will appear once groups are created and matches are played"
       />
     );
   }
@@ -26,30 +26,30 @@ export default async function TournamentStandingsPage({ params }: { params: { co
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="mb-3 text-lg font-semibold">Goal Statistics</h2>
+        <h2 className="mb-3 text-lg font-medium">Goal Statistics</h2>
         <div className="grid gap-3 sm:grid-cols-4">
           <Card>
             <CardContent className="p-4">
               <p className="text-xs text-muted-foreground">Total Goals</p>
-              <p className="mt-1 text-xl font-bold">{goalStats.totalGoals}</p>
+              <p className="mt-1 text-xl font-medium tabular-nums">{goalStats.totalGoals}</p>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="p-4">
               <p className="text-xs text-muted-foreground">Goals / Match</p>
-              <p className="mt-1 text-xl font-bold">{goalStats.goalsPerMatch}</p>
+              <p className="mt-1 text-xl font-medium tabular-nums">{goalStats.goalsPerMatch}</p>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="p-4">
               <p className="text-xs text-muted-foreground">Matches Played</p>
-              <p className="mt-1 text-xl font-bold">{goalStats.matchesPlayed}</p>
+              <p className="mt-1 text-xl font-medium tabular-nums">{goalStats.matchesPlayed}</p>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="p-4">
               <p className="text-xs text-muted-foreground">Highest Scoring Match</p>
-              <p className="mt-1 text-xl font-bold">{goalStats.highestScoringMatch?.total ?? "—"}</p>
+              <p className="mt-1 text-xl font-medium tabular-nums">{goalStats.highestScoringMatch?.total ?? "—"}</p>
             </CardContent>
           </Card>
         </div>
@@ -66,7 +66,7 @@ export default async function TournamentStandingsPage({ params }: { params: { co
                     <span className="mr-2 text-muted-foreground">{idx + 1}.</span>
                     {s.name}
                   </span>
-                  <span className="font-semibold tabular-nums">{s.goals}</span>
+                  <span className="font-medium tabular-nums">{s.goals}</span>
                 </div>
               ))}
             </div>
@@ -81,7 +81,7 @@ export default async function TournamentStandingsPage({ params }: { params: { co
           const rows = computeStandings(groupParticipants, groupMatches, scoring);
           return (
             <div key={g.id}>
-              <h3 className="mb-2 font-semibold">{g.name}</h3>
+              <h3 className="mb-2 font-medium">{g.name}</h3>
               <StandingsTable rows={rows} />
             </div>
           );

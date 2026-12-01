@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Trophy, Users, BarChart3, ShieldCheck, Swords, Sparkles } from "lucide-react";
+import { Trophy, Users, BarChart3, ShieldCheck, Swords } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
@@ -29,38 +29,27 @@ async function getStats() {
   }
 }
 
-const marqueeItems = [
-  "Group Stage",
-  "Knockout Bracket",
-  "Quarter-Final",
-  "Semi-Final",
-  "The Final",
-  "Champion",
-  "Top Scorer",
-  "Live Standings",
-];
-
 const features = [
   {
     icon: Users,
     title: "Random FIFA-style groups",
-    description: "Add participants, randomize into groups, and lock them in when you're ready.",
+    description: "Add participants, randomize into groups, and lock them in when you're ready",
   },
   {
     icon: BarChart3,
     title: "Automatic standings & goals",
-    description: "Enter a score and standings, points, and top scorers recalculate instantly.",
+    description: "Enter a score and standings, points, and top scorers recalculate instantly",
   },
   {
     icon: Swords,
     title: "Knockout brackets",
     description:
-      "Top two from each group qualify with proper seeding and byes — all the way to the final.",
+      "Top two from each group qualify with proper seeding and byes — all the way to the final",
   },
   {
     icon: ShieldCheck,
     title: "Share with a code",
-    description: "Every tournament gets a short code like EFO-8K4P2 — no account needed to follow it.",
+    description: "Every tournament gets a short code like EFO-8K4P2 — no account needed to follow it",
   },
 ];
 
@@ -68,19 +57,129 @@ const steps = [
   {
     number: "01",
     title: "Create your tournament",
-    description: "Name it, set the player count and group size — your code is ready in seconds.",
+    description: "Name it, set the player count and group size — your code is ready in seconds",
   },
   {
     number: "02",
     title: "Play the group stage",
-    description: "Randomize groups, lock them in, and enter scores as matches are played.",
+    description: "Randomize groups, lock them in, and enter scores as matches are played",
   },
   {
     number: "03",
     title: "Crown the champion",
-    description: "Generate the knockout bracket round by round until one player lifts the trophy.",
+    description: "Generate the knockout bracket round by round until one player lifts the trophy",
   },
 ];
+
+/* Sample data for the hero product preview — shows what the product does,
+   it is not live tournament data. The stat strip above it is real. */
+const previewStandings = [
+  { name: "Arif", p: 3, w: 2, d: 1, l: 0, pts: 7 },
+  { name: "Tanvir", p: 3, w: 2, d: 0, l: 1, pts: 6 },
+  { name: "Sakib", p: 3, w: 1, d: 1, l: 1, pts: 4 },
+  { name: "Nabil", p: 3, w: 0, d: 0, l: 3, pts: 0 },
+];
+
+const previewBracket: { round: string; matches: [string, string, string][] }[] = [
+  {
+    round: "Quarter-finals",
+    matches: [
+      ["Arif", "Rifat", "2–1"],
+      ["Sakib", "Tanvir", "0–1"],
+      ["Nabil", "Hasan", "3–2"],
+      ["Fahim", "Imran", "2–0"],
+    ],
+  },
+  {
+    round: "Semi-finals",
+    matches: [
+      ["Arif", "Tanvir", "2–0"],
+      ["Nabil", "Fahim", "1–2"],
+    ],
+  },
+  {
+    round: "Final",
+    matches: [["Arif", "Fahim", "3–1"]],
+  },
+];
+
+function ScoreChip({ home, away, score }: { home: string; away: string; score: string }) {
+  const [homeScore, awayScore] = score.split("–").map(Number);
+  return (
+    <div className="flex items-center justify-between gap-2 rounded-sm bg-white/5 px-2.5 py-1.5 text-xs">
+      <span className="min-w-0 truncate">
+        <span className={homeScore > awayScore ? "text-white" : "text-white/50"}>{home}</span>
+        <span className="text-white/30"> · </span>
+        <span className={awayScore > homeScore ? "text-white" : "text-white/50"}>{away}</span>
+      </span>
+      <span className="shrink-0 font-mono tabular-nums text-white">{score}</span>
+    </div>
+  );
+}
+
+function HeroPreview() {
+  return (
+    <div className="rounded-lg border border-white/10 bg-navy-soft p-4 sm:p-5">
+      <div className="flex items-center justify-between gap-3">
+        <p className="flex items-center gap-2 text-sm font-medium text-white">
+          Group A
+          <span className="rounded-sm bg-white/10 px-2 py-0.5 font-mono text-xs text-white/80">
+            EFO-8K4P2
+          </span>
+        </p>
+        <p className="text-xs text-white/40">Sample preview</p>
+      </div>
+
+      <table className="mt-3 w-full text-xs">
+        <thead>
+          <tr className="border-b border-white/10 text-left text-white/40">
+            <th className="py-1.5 pr-2 font-medium">#</th>
+            <th className="py-1.5 pr-2 font-medium">Player</th>
+            <th className="py-1.5 text-center font-medium">P</th>
+            <th className="py-1.5 text-center font-medium">W</th>
+            <th className="py-1.5 text-center font-medium">D</th>
+            <th className="py-1.5 text-center font-medium">L</th>
+            <th className="py-1.5 text-center font-medium">Pts</th>
+          </tr>
+        </thead>
+        <tbody>
+          {previewStandings.map((r, i) => (
+            <tr key={r.name} className="border-b border-white/5 last:border-0">
+              <td className="py-1.5 pr-2 text-white/40">{i + 1}</td>
+              <td className={`py-1.5 pr-2 font-medium ${i < 2 ? "text-white" : "text-white/60"}`}>
+                {r.name}
+              </td>
+              <td className="py-1.5 text-center font-mono tabular-nums text-white/60">{r.p}</td>
+              <td className="py-1.5 text-center font-mono tabular-nums text-white/60">{r.w}</td>
+              <td className="py-1.5 text-center font-mono tabular-nums text-white/60">{r.d}</td>
+              <td className="py-1.5 text-center font-mono tabular-nums text-white/60">{r.l}</td>
+              <td className="py-1.5 text-center font-mono font-medium tabular-nums text-white">
+                {r.pts}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div className="mt-4 space-y-3">
+        {previewBracket.map((r) => (
+          <div key={r.round}>
+            <p className="mb-1.5 text-xs font-medium text-white/40">{r.round}</p>
+            <div className="grid gap-1.5 sm:grid-cols-2">
+              {r.matches.map(([home, away, score]) => (
+                <ScoreChip key={`${home}-${away}`} home={home} away={away} score={score} />
+              ))}
+            </div>
+          </div>
+        ))}
+        <div className="flex items-center gap-2 rounded-sm bg-gold px-2.5 py-2 text-xs font-medium text-navy">
+          <Trophy className="h-4 w-4" />
+          Champion · Arif
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default async function HomePage() {
   const stats = await getStats();
@@ -91,7 +190,7 @@ export default async function HomePage() {
       <main className="flex-1">
         {/* Hero */}
         <section className="container-app pt-6 sm:pt-10">
-          <div className="relative overflow-hidden rounded-[2rem] bg-navy px-6 py-12 sm:px-12 sm:py-16">
+          <div className="relative overflow-hidden rounded-[20px] bg-navy px-6 py-12 sm:px-12 sm:py-16">
             {/* Pitch-line decoration */}
             <svg
               className="pointer-events-none absolute inset-0 h-full w-full text-white/[0.05]"
@@ -107,111 +206,82 @@ export default async function HomePage() {
               <rect x="10" y="150" width="110" height="200" stroke="currentColor" strokeWidth="2" />
               <rect x="680" y="150" width="110" height="200" stroke="currentColor" strokeWidth="2" />
             </svg>
-            {/* Glows */}
-            <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold/20 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-32 -left-16 h-72 w-72 rounded-full bg-primary/30 blur-3xl" />
 
-            <div className="relative flex flex-col items-center text-center">
-              <span className="animate-fade-up inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold-light to-gold px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-[#1A1200] shadow-lg">
-                <Trophy className="h-3.5 w-3.5" /> Knockout brackets are live
-              </span>
-              <h1
-                className="animate-fade-up mt-6 max-w-3xl text-4xl font-extrabold uppercase leading-[1.05] tracking-tight text-white sm:text-6xl"
-                style={{ animationDelay: "80ms" }}
-              >
-                Run <span className="text-gold-light">eFootball</span> tournaments like a pro
-              </h1>
-              <p
-                className="animate-fade-up mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg"
-                style={{ animationDelay: "160ms" }}
-              >
-                Create FIFA-style group stages, generate fixtures automatically, and let standings
-                and goal stats update themselves — then run the knockout bracket through to a
-                champion.
-              </p>
-              <div
-                className="animate-fade-up mt-8 flex flex-wrap items-center justify-center gap-3"
-                style={{ animationDelay: "240ms" }}
-              >
-                <Link href="/signup">
-                  <Button size="lg">Create a Tournament</Button>
-                </Link>
-                <Link href="/tournaments">
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="border-white/20 bg-white/10 text-white hover:bg-white/20 hover:text-white"
-                  >
-                    Find a Tournament
-                  </Button>
-                </Link>
-              </div>
-
-              {stats && (
-                <div
-                  className="animate-fade-up mt-10 grid w-full max-w-2xl grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-4"
-                  style={{ animationDelay: "320ms" }}
+            <div className="relative grid items-center gap-10 lg:grid-cols-[5fr_6fr]">
+              <div>
+                <h1 className="animate-fade-up text-4xl font-medium leading-[1.05] tracking-tight text-white sm:text-6xl">
+                  Group stages, fixtures and <span className="text-gold-light">brackets</span> for
+                  eFootball tournaments
+                </h1>
+                <p
+                  className="animate-fade-up mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg"
+                  style={{ animationDelay: "80ms" }}
                 >
-                  {[
-                    { value: stats.tournaments, label: "Tournaments" },
-                    { value: stats.players, label: "Players" },
-                    { value: stats.matches, label: "Matches played" },
-                    { value: stats.goals, label: "Goals scored" },
-                  ].map((s) => (
-                    <div key={s.label} className="bg-navy/80 px-4 py-4">
-                      <p className="text-2xl font-extrabold tabular-nums text-white sm:text-3xl">
-                        {s.value}
-                      </p>
-                      <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-white/50">
-                        {s.label}
-                      </p>
-                    </div>
-                  ))}
+                  Create FIFA-style group stages, generate fixtures automatically, and run the
+                  knockout bracket through to a champion
+                </p>
+                <div
+                  className="animate-fade-up mt-8 flex flex-wrap items-center gap-3"
+                  style={{ animationDelay: "160ms" }}
+                >
+                  <Link href="/signup">
+                    <Button size="lg">Create a Tournament</Button>
+                  </Link>
+                  <Link href="/tournaments">
+                    <Button
+                      size="lg"
+                      variant="outline"
+                      className="border-white/20 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+                    >
+                      Find a Tournament
+                    </Button>
+                  </Link>
                 </div>
-              )}
-            </div>
-          </div>
-        </section>
 
-        {/* Marquee */}
-        <section
-          className="mt-8 overflow-hidden border-y border-border bg-primary/[0.04] py-3"
-          aria-hidden="true"
-        >
-          <div className="animate-marquee flex w-max">
-            {[0, 1].map((half) => (
-              <div key={half} className="flex items-center gap-8 pr-8">
-                {marqueeItems.map((item) => (
-                  <span
-                    key={item}
-                    className="flex items-center gap-8 text-sm font-bold uppercase tracking-widest text-primary/80"
+                {stats && (
+                  <div
+                    className="animate-fade-up mt-10 grid max-w-md grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4 lg:max-w-none"
+                    style={{ animationDelay: "240ms" }}
                   >
-                    {item}
-                    <Sparkles className="h-4 w-4 shrink-0 text-gold" />
-                  </span>
-                ))}
+                    {[
+                      { value: stats.tournaments, label: "Tournaments" },
+                      { value: stats.players, label: "Players" },
+                      { value: stats.matches, label: "Matches played" },
+                      { value: stats.goals, label: "Goals scored" },
+                    ].map((s) => (
+                      <div key={s.label}>
+                        <p className="text-2xl font-medium tabular-nums text-white sm:text-3xl">
+                          {s.value}
+                        </p>
+                        <p className="mt-0.5 text-xs text-white/50">{s.label}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
-            ))}
+
+              <div className="animate-fade-up" style={{ animationDelay: "320ms" }}>
+                <HeroPreview />
+              </div>
+            </div>
           </div>
         </section>
 
         {/* Features */}
         <section className="container-app py-16 sm:py-20">
           <Reveal className="mx-auto max-w-xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
-              Everything in one place
-            </p>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <p className="text-xs font-medium text-primary">Tournament tools</p>
+            <h2 className="mt-2 text-2xl font-medium tracking-tight sm:text-3xl">
               From first whistle to champion
             </h2>
           </Reveal>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {features.map((f, i) => (
-              <Reveal key={f.title} delay={i * 90} className="h-full">
+              <Reveal key={f.title} delay={i * 60} className="h-full">
                 <Card className="card-hover h-full">
                   <CardHeader>
-                    <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                      <f.icon className="h-5 w-5" />
+                    <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-md bg-muted text-muted-foreground">
+                      <f.icon className="h-4 w-4" />
                     </div>
                     <CardTitle>{f.title}</CardTitle>
                     <CardDescription>{f.description}</CardDescription>
@@ -225,18 +295,16 @@ export default async function HomePage() {
         {/* How it works */}
         <section className="container-app pb-20">
           <Reveal>
-            <div className="rounded-[2rem] bg-muted/60 px-6 py-10 sm:px-10">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
-                How it works
-              </p>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <div className="rounded-[20px] bg-muted/60 px-6 py-10 sm:px-10">
+              <p className="text-xs font-medium text-primary">How it works</p>
+              <h2 className="mt-2 text-2xl font-medium tracking-tight sm:text-3xl">
                 Three steps to kick off
               </h2>
               <div className="mt-8 grid gap-8 sm:grid-cols-3">
                 {steps.map((s) => (
                   <div key={s.number}>
-                    <p className="text-3xl font-extrabold text-gold">{s.number}</p>
-                    <h3 className="mt-2 font-bold">{s.title}</h3>
+                    <p className="font-mono text-3xl font-medium text-primary">{s.number}</p>
+                    <h3 className="mt-2 font-medium">{s.title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                       {s.description}
                     </p>

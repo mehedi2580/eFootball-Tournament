@@ -39,27 +39,27 @@ export function MatchCard(props: MatchCardProps) {
 
   return (
     <Link href={`/tournament/${tournamentCode}/match/${matchId}`}>
-      <Card className="card-hover bg-[#F9F9FE] p-4">
+      <Card className="card-hover p-4">
         <div className="mb-3 flex items-center justify-between">
-          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          <p className="text-xs font-medium text-muted-foreground">
             {stageLabel ?? groupName ?? "Match"} · Match {String(matchNumber).padStart(2, "0")}
           </p>
           <StatusBadge status={isCompleted ? "COMPLETED" : "UPCOMING"} />
         </div>
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
-          <p className="truncate text-right text-[13px] font-semibold sm:text-sm">{participant1Name}</p>
-          <div className="flex items-center justify-center gap-2 rounded-md bg-white px-2 py-1 text-sm font-bold tabular-nums shadow-sm sm:px-3 sm:py-1.5">
-            <span className={p1Won ? "text-emerald-600" : undefined}>
+          <p className="truncate text-right text-sm font-medium">{participant1Name}</p>
+          <div className="flex items-center justify-center gap-2 rounded-sm bg-navy px-2 py-1 font-mono text-sm tabular-nums text-white sm:px-3 sm:py-1.5">
+            <span className={isCompleted && !p1Won ? "text-white/50" : undefined}>
               {isCompleted ? participant1Score : "—"}
             </span>
-            <span className="text-xs font-normal text-muted-foreground">
+            <span className="text-xs text-white/40">
               {isCompleted ? "–" : "vs"}
             </span>
-            <span className={p2Won ? "text-emerald-600" : undefined}>
+            <span className={isCompleted && !p2Won ? "text-white/50" : undefined}>
               {isCompleted ? participant2Score : "—"}
             </span>
           </div>
-          <p className="truncate text-[13px] font-semibold sm:text-sm">{participant2Name}</p>
+          <p className="truncate text-sm font-medium">{participant2Name}</p>
         </div>
         {isCompleted && playedAt && (
           <p className="mt-3 text-center text-xs text-muted-foreground">{formatDateTime(playedAt)}</p>

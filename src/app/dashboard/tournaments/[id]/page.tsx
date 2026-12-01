@@ -39,7 +39,7 @@ export default async function ManageTournamentPage({ params }: { params: { id: s
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight">{tournament.name}</h1>
+            <h1 className="text-2xl font-medium tracking-tight">{tournament.name}</h1>
             <StatusBadge status={tournament.status} />
           </div>
           <p className="mt-1 font-mono text-sm text-muted-foreground">{tournament.uniqueCode}</p>
@@ -48,7 +48,7 @@ export default async function ManageTournamentPage({ params }: { params: { id: s
           <ShareTournament code={tournament.uniqueCode} name={tournament.name} />
           <Link href={`/tournament/${tournament.uniqueCode}`}>
             <Button size="sm" variant="outline" className="gap-1.5">
-              <ExternalLink className="h-3.5 w-3.5" /> View Public Page
+              <ExternalLink className="h-4 w-4" /> View Public Page
             </Button>
           </Link>
         </div>
@@ -168,7 +168,7 @@ export default async function ManageTournamentPage({ params }: { params: { id: s
                 });
                 return (
                   <div key={g.id}>
-                    <h3 className="mb-2 font-semibold">{g.name}</h3>
+                    <h3 className="mb-2 font-medium">{g.name}</h3>
                     <StandingsTable rows={rows} />
                   </div>
                 );

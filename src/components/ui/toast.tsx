@@ -46,7 +46,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             {icons[t.variant]}
             <span className="flex-1">{t.message}</span>
             <button onClick={() => dismiss(t.id)} className="text-muted-foreground hover:text-foreground">
-              <X className="h-3.5 w-3.5" />
+              <X className="h-4 w-4" />
             </button>
           </div>
         ))}

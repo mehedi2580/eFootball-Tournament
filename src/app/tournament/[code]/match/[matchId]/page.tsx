@@ -52,22 +52,22 @@ export default async function MatchDetailsPage({
       <Card>
         <CardContent className="p-4 sm:p-6">
           <div className="mb-4 flex items-center justify-between">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            <p className="text-xs font-medium text-muted-foreground">
               {stageOrGroup} · Match {String(match.matchNumber).padStart(2, "0")}
             </p>
             <StatusBadge status={match.status} />
           </div>
 
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
-            <p className="truncate text-right text-base font-semibold sm:text-lg">{match.participant1.name}</p>
-            <div className="flex items-center gap-2 rounded-lg bg-muted px-3 py-2 text-xl font-bold tabular-nums sm:gap-3 sm:px-4 sm:py-3 sm:text-2xl">
+            <p className="truncate text-right text-base font-medium sm:text-lg">{match.participant1.name}</p>
+            <div className="flex items-center gap-2 rounded-md bg-navy px-3 py-2 font-mono text-xl tabular-nums text-white sm:gap-3 sm:px-4 sm:py-3 sm:text-2xl">
               <span>{isCompleted ? match.participant1Score : "—"}</span>
-              <span className="text-sm font-normal text-muted-foreground">
+              <span className="text-sm text-white/40">
                 {isCompleted ? "–" : "vs"}
               </span>
               <span>{isCompleted ? match.participant2Score : "—"}</span>
             </div>
-            <p className="truncate text-base font-semibold sm:text-lg">{match.participant2.name}</p>
+            <p className="truncate text-base font-medium sm:text-lg">{match.participant2.name}</p>
           </div>
 
           <div className="mt-6 space-y-2 border-t border-border pt-4 text-sm">

@@ -23,7 +23,7 @@ export default async function TournamentsPage({
       <main className="flex-1">
         <div className="container-app space-y-8 py-8">
           <div className="mx-auto max-w-xl space-y-4 text-center">
-            <h1 className="text-2xl font-bold tracking-tight">Find Your Tournament</h1>
+            <h1 className="text-2xl font-medium tracking-tight">Find Your Tournament</h1>
             <p className="text-sm text-muted-foreground">
               Enter a tournament code (e.g. EFO-8K4P2) or search by name.
             </p>
@@ -31,14 +31,14 @@ export default async function TournamentsPage({
           </div>
 
           <div>
-            <h2 className="mb-3 text-lg font-semibold">
+            <h2 className="mb-3 text-lg font-medium">
               {searchParams.q ? `Results for "${searchParams.q}"` : "Public Tournaments"}
             </h2>
             {tournaments.length === 0 ? (
               <EmptyState
                 icon={<Trophy className="h-8 w-8" />}
                 title="No tournaments found"
-                description="Try a different code or name, or check back later."
+                description="Try a different code or name, or check back later"
               />
             ) : (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

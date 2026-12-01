@@ -1,10 +1,7 @@
-import { useId } from "react";
 import { cn } from "@/lib/utils";
 
-/** The eFootball Hub mark: a football on an indigo-to-navy tile with a gold orbit arc. */
+/** The eFootball Hub mark: a football on a flat navy tile with a gold orbit arc. */
 export function LogoMark({ className, size = 34 }: { className?: string; size?: number }) {
-  // useId contains ":" characters, which break url(#...) references.
-  const gradientId = useId().replace(/:/g, "");
   return (
     <svg
       width={size}
@@ -14,20 +11,7 @@ export function LogoMark({ className, size = 34 }: { className?: string; size?: 
       className={cn("shrink-0", className)}
       aria-hidden="true"
     >
-      <defs>
-        <linearGradient
-          id={gradientId}
-          x1="2"
-          y1="2"
-          x2="46"
-          y2="46"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor="#4D46E8" />
-          <stop offset="1" stopColor="#0B1020" />
-        </linearGradient>
-      </defs>
-      <rect x="2" y="2" width="44" height="44" rx="13" fill={`url(#${gradientId})`} />
+      <rect x="2" y="2" width="44" height="44" rx="13" fill="#0B1020" />
       <circle
         cx="24"
         cy="24"
@@ -64,7 +48,7 @@ export function Logo({
       <LogoMark size={34} />
       <span
         className={cn(
-          "text-[17px] font-extrabold leading-none tracking-tight",
+          "text-lg font-semibold leading-none tracking-tight",
           variant === "dark" ? "text-white" : "text-foreground"
         )}
       >

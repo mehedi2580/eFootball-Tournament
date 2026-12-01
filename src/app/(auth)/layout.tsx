@@ -7,7 +7,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <Link href="/" className="mb-8" aria-label="eFootball Hub home">
         <Logo />
       </Link>
-      <div className="w-full max-w-sm">{children}</div>
+      <div id="main" className="w-full max-w-sm">{children}</div>
     </div>
   );
 }

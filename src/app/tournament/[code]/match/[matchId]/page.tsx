@@ -44,7 +44,7 @@ export default async function MatchDetailsPage({
     <div className="mx-auto max-w-lg space-y-4">
       <Link
         href={backHref}
-        className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+        className="inline-flex items-center gap-1 rounded-md text-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       >
         <ChevronLeft className="h-4 w-4" /> {backLabel}
       </Link>

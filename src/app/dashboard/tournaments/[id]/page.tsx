@@ -9,7 +9,8 @@ import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/status-badge";
 import { ProgressSummary } from "@/components/progress-summary";
 import { ShareTournament } from "@/components/share-tournament";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { ManageTabs } from "./manage-tabs";
 import { ParticipantsPanel } from "./participants-panel";
 import { GroupsPanel } from "./groups-panel";
 import { FixturesPanel } from "./fixtures-panel";
@@ -33,6 +34,15 @@ export default async function ManageTournamentPage({ params }: { params: { id: s
   const progress = computeProgress(totalMatches, completedMatches);
 
   const goalStats = computeGoalStats(tournament.participants, tournament.matches);
+
+  // Open on the tab that matches where the tournament actually is:
+  // registration → participants, locked/in progress → fixtures,
+  // group stage done or beyond → knockout.
+  const defaultTab = !tournament.groupsLocked
+    ? "participants"
+    : ["GROUP_STAGE_COMPLETED", "KNOCKOUT_STAGE", "COMPLETED"].includes(tournament.status)
+      ? "knockout"
+      : "fixtures";
 
   return (
     <div className="space-y-6">
@@ -68,7 +78,7 @@ export default async function ManageTournamentPage({ params }: { params: { id: s
         </div>
       </div>
 
-      <Tabs defaultValue="participants">
+      <ManageTabs initialTab={defaultTab}>
         <TabsList>
           <TabsTrigger value="participants">Participants</TabsTrigger>
           <TabsTrigger value="groups">Groups</TabsTrigger>
@@ -184,7 +194,7 @@ export default async function ManageTournamentPage({ params }: { params: { id: s
             groupsLocked={tournament.groupsLocked}
           />
         </TabsContent>
-      </Tabs>
+      </ManageTabs>
     </div>
   );
 }

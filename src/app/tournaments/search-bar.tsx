@@ -31,6 +31,8 @@ export function TournamentSearchBar({ defaultValue }: { defaultValue: string }) 
         value={value}
         onChange={(e) => setValue(e.target.value)}
         placeholder="Enter Tournament Code or Name"
+        aria-label="Search tournaments by code or name"
+        spellCheck={false}
         className="text-center sm:text-left"
       />
       <Button type="submit" className="shrink-0 gap-1.5">

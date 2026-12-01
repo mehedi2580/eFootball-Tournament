@@ -10,13 +10,13 @@ export default function NewTournamentPage() {
       <div>
         <h1 className="text-2xl font-medium tracking-tight">Create Tournament</h1>
         <p className="text-sm text-muted-foreground">
-          You&apos;ll get a unique tournament code to share once it&apos;s created.
+          You&apos;ll get a unique tournament code to share once it&apos;s created
         </p>
       </div>
       <Card>
         <CardHeader>
-          <CardTitle>Tournament Details</CardTitle>
-          <CardDescription>Fill in the basics — you can add participants next.</CardDescription>
+          <CardTitle as="h2">Tournament Details</CardTitle>
+          <CardDescription>Fill in the basics — you can add participants next</CardDescription>
         </CardHeader>
         <CardContent>
           <CreateTournamentForm />

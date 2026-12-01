@@ -16,10 +16,21 @@ export function Reveal({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  // Content starts visible (SSR / no-JS) and is only hidden once we know
+  // the observer can bring it back — never strand content invisible.
+  const [armed, setArmed] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+
+    setArmed(true);
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -30,7 +41,12 @@ export function Reveal({
       { threshold: 0.15 }
     );
     observer.observe(el);
-    return () => observer.disconnect();
+    // Safety net: if the observer never fires, show the content anyway.
+    const fallback = setTimeout(() => setVisible(true), 1500);
+    return () => {
+      observer.disconnect();
+      clearTimeout(fallback);
+    };
   }, []);
 
   return (
@@ -38,8 +54,8 @@ export function Reveal({
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
       className={cn(
-        "transition-[opacity,transform] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
-        visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
+        "reveal transition-[opacity,transform] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
+        !armed || visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
         className
       )}
     >

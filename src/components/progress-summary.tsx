@@ -12,12 +12,12 @@ export function ProgressSummary({
   return (
     <div>
       <div className="mb-1.5 flex items-center justify-between text-sm">
-        <span className="font-medium">
+        <span className="font-medium tabular-nums">
           {completedMatches} / {totalMatches} Matches Completed
         </span>
-        <span className="text-muted-foreground">{percent}%</span>
+        <span className="tabular-nums text-muted-foreground">{percent}%</span>
       </div>
-      <Progress value={percent} />
+      <Progress value={percent} label="Matches completed" />
     </div>
   );
 }

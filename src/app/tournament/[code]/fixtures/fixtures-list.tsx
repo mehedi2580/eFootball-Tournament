@@ -66,7 +66,7 @@ export function FixturesList({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap gap-2">
-        <Select value={groupFilter} onChange={(e) => setGroupFilter(e.target.value)} className="w-full sm:w-40">
+        <Select value={groupFilter} aria-label="Filter by group" onChange={(e) => setGroupFilter(e.target.value)} className="w-full sm:w-40">
           <option value="all">All Groups</option>
           {groups.map((g) => (
             <option key={g.id} value={g.id}>
@@ -75,7 +75,7 @@ export function FixturesList({
           ))}
           {hasKnockout && <option value="knockout">Knockout</option>}
         </Select>
-        <Select value={participantFilter} onChange={(e) => setParticipantFilter(e.target.value)} className="w-full sm:w-44">
+        <Select value={participantFilter} aria-label="Filter by participant" onChange={(e) => setParticipantFilter(e.target.value)} className="w-full sm:w-44">
           <option value="all">All Participants</option>
           {participants.map((p) => (
             <option key={p} value={p}>
@@ -84,7 +84,7 @@ export function FixturesList({
           ))}
         </Select>
         {!statusLock && (
-          <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-full sm:w-40">
+          <Select value={statusFilter} aria-label="Filter by status" onChange={(e) => setStatusFilter(e.target.value)} className="w-full sm:w-40">
             <option value="all">All Statuses</option>
             <option value="UPCOMING">Upcoming</option>
             <option value="COMPLETED">Completed</option>

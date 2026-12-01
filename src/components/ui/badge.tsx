@@ -11,7 +11,7 @@ const dotClasses: Record<Variant, string> = {
   muted: "bg-muted-foreground/50",
   destructive: "bg-destructive",
   outline: "bg-foreground/40",
-  gold: "bg-gold",
+  gold: "bg-gold-dark",
 };
 
 const textClasses: Record<Variant, string> = {

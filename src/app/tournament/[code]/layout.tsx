@@ -47,7 +47,7 @@ export default async function PublicTournamentLayout({
     return (
       <div className="flex min-h-screen flex-col">
         <Navbar />
-        <main className="container-app flex flex-1 flex-col items-center justify-center py-24 text-center">
+        <main id="main" className="container-app flex flex-1 flex-col items-center justify-center py-24 text-center">
           <h1 className="text-xl font-medium">This tournament is private</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             The organizer has not made this tournament publicly visible.
@@ -66,7 +66,7 @@ export default async function PublicTournamentLayout({
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <div className="border-b border-border bg-muted/30">
           <div className="container-app space-y-4 py-6">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">

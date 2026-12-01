@@ -38,7 +38,10 @@ export function MatchCard(props: MatchCardProps) {
   const p2Won = isCompleted && (participant2Score ?? 0) > (participant1Score ?? 0);
 
   return (
-    <Link href={`/tournament/${tournamentCode}/match/${matchId}`}>
+    <Link
+      href={`/tournament/${tournamentCode}/match/${matchId}`}
+      className="block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+    >
       <Card className="card-hover p-4">
         <div className="mb-3 flex items-center justify-between">
           <p className="text-xs font-medium text-muted-foreground">

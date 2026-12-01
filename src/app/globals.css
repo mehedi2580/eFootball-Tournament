@@ -11,7 +11,7 @@
     --card-foreground: 236 19% 12%;
 
     --muted: 228 50% 97%;
-    --muted-foreground: 226 7% 53%;
+    --muted-foreground: 226 7% 45%;
 
     --primary: 243 79% 59%;
     --primary-foreground: 0 0% 100%;
@@ -30,8 +30,14 @@
 
     --success: 160 84% 39%;
     --success-foreground: 0 0% 100%;
+    /* Darker success for text on light surfaces (4.74:1); --success stays
+       as the brighter fill/dot color. */
+    --success-text: 160 84% 28%;
 
     --border: 230 20% 93%;
+    /* Form-control boundaries need 3:1 against white (WCAG 1.4.11);
+       card hairlines keep using --border. */
+    --input: 230 15% 62%;
   }
 }
 
@@ -102,6 +108,19 @@
   .animate-fade-up {
     animation: none;
   }
+  .animate-pulse {
+    animation: none;
+  }
+  .reveal {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Skip-link target: keep the sticky navbar from covering the top of main. */
+[id="main"] {
+  scroll-margin-top: 6rem;
 }
 
 /* One stroke weight for every lucide icon (lucide sets stroke-width as a

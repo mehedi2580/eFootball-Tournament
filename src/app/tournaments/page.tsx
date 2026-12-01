@@ -20,12 +20,12 @@ export default async function TournamentsPage({
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <div className="container-app space-y-8 py-8">
           <div className="mx-auto max-w-xl space-y-4 text-center">
             <h1 className="text-2xl font-medium tracking-tight">Find Your Tournament</h1>
             <p className="text-sm text-muted-foreground">
-              Enter a tournament code (e.g. EFO-8K4P2) or search by name.
+              Enter a tournament code (e.g. EFO-8K4P2) or search by name
             </p>
             <TournamentSearchBar defaultValue={searchParams.q ?? ""} />
           </div>

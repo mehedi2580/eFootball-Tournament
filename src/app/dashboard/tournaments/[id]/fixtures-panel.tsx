@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Select } from "@/components/ui/select";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ListChecks } from "lucide-react";
@@ -33,8 +34,25 @@ export function FixturesPanel({
   groups: { id: string; name: string }[];
   matches: Match[];
 }) {
-  const [groupFilter, setGroupFilter] = useState("all");
-  const [statusFilter, setStatusFilter] = useState("all");
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  // Filters live in the URL so a refresh or shared link keeps your place.
+  const [groupFilter, setGroupFilter] = useState(searchParams.get("group") ?? "all");
+  const [statusFilter, setStatusFilter] = useState(searchParams.get("status") ?? "all");
+
+  function updateFilters(next: { group?: string; status?: string }) {
+    const params = new URLSearchParams(searchParams.toString());
+    const group = next.group ?? groupFilter;
+    const status = next.status ?? statusFilter;
+    if (group === "all") params.delete("group");
+    else params.set("group", group);
+    if (status === "all") params.delete("status");
+    else params.set("status", status);
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+  }
 
   const hasKnockout = matches.some((m) => m.stage !== "GROUP");
 
@@ -60,7 +78,15 @@ export function FixturesPanel({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap gap-2">
-        <Select value={groupFilter} onChange={(e) => setGroupFilter(e.target.value)} className="w-full sm:w-40">
+        <Select
+          value={groupFilter}
+          aria-label="Filter by group"
+          onChange={(e) => {
+            setGroupFilter(e.target.value);
+            updateFilters({ group: e.target.value });
+          }}
+          className="w-full sm:w-40"
+        >
           <option value="all">All Groups</option>
           {groups.map((g) => (
             <option key={g.id} value={g.id}>
@@ -69,7 +95,15 @@ export function FixturesPanel({
           ))}
           {hasKnockout && <option value="knockout">Knockout</option>}
         </Select>
-        <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-full sm:w-40">
+        <Select
+          value={statusFilter}
+          aria-label="Filter by status"
+          onChange={(e) => {
+            setStatusFilter(e.target.value);
+            updateFilters({ status: e.target.value });
+          }}
+          className="w-full sm:w-40"
+        >
           <option value="all">All Statuses</option>
           <option value="UPCOMING">Upcoming</option>
           <option value="COMPLETED">Completed</option>

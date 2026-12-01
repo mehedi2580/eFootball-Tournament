@@ -43,6 +43,7 @@ export function statusVariant(
   status: string
 ): "default" | "success" | "warning" | "muted" | "gold" {
   switch (status) {
+    case "UPCOMING":
     case "REGISTRATION":
     case "GROUPS_CREATED":
       return "muted";

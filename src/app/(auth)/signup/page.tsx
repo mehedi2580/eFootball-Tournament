@@ -9,8 +9,8 @@ export default function SignUpPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Create your account</CardTitle>
-        <CardDescription>Sign up to create and manage your own eFootball tournaments.</CardDescription>
+        <CardTitle as="h1">Create your account</CardTitle>
+        <CardDescription>Sign up to create and manage your own eFootball tournaments</CardDescription>
       </CardHeader>
       <CardContent>
         <SignUpForm />

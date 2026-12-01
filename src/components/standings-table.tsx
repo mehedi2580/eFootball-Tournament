@@ -5,18 +5,19 @@ export function StandingsTable({ rows, highlightTop = 0 }: { rows: StandingsRow[
   return (
     <div className="overflow-x-auto rounded-lg border border-border">
       <table className="w-full min-w-[400px] text-sm sm:min-w-[560px]">
+        <caption className="sr-only">Group standings</caption>
         <thead>
           <tr className="border-b border-border bg-muted/50 text-xs text-muted-foreground">
-            <th className="px-2 py-2 text-left font-medium sm:px-3">#</th>
-            <th className="px-2 py-2 text-left font-medium sm:px-3">Player</th>
-            <th className="px-1 py-2 text-center font-medium sm:px-2">P</th>
-            <th className="px-1 py-2 text-center font-medium sm:px-2">W</th>
-            <th className="px-1 py-2 text-center font-medium sm:px-2">D</th>
-            <th className="px-1 py-2 text-center font-medium sm:px-2">L</th>
-            <th className="hidden px-2 py-2 text-center font-medium sm:table-cell">GF</th>
-            <th className="hidden px-2 py-2 text-center font-medium sm:table-cell">GA</th>
-            <th className="px-1 py-2 text-center font-medium sm:px-2">GD</th>
-            <th className="px-2 py-2 text-center font-medium sm:px-3">Pts</th>
+            <th scope="col" className="px-2 py-2 text-left font-medium sm:px-3">#</th>
+            <th scope="col" className="px-2 py-2 text-left font-medium sm:px-3">Player</th>
+            <th scope="col" className="px-1 py-2 text-center font-medium sm:px-2">P</th>
+            <th scope="col" className="px-1 py-2 text-center font-medium sm:px-2">W</th>
+            <th scope="col" className="px-1 py-2 text-center font-medium sm:px-2">D</th>
+            <th scope="col" className="px-1 py-2 text-center font-medium sm:px-2">L</th>
+            <th scope="col" className="hidden px-2 py-2 text-center font-medium sm:table-cell">GF</th>
+            <th scope="col" className="hidden px-2 py-2 text-center font-medium sm:table-cell">GA</th>
+            <th scope="col" className="px-1 py-2 text-center font-medium sm:px-2">GD</th>
+            <th scope="col" className="px-2 py-2 text-center font-medium sm:px-3">Pts</th>
           </tr>
         </thead>
         <tbody>

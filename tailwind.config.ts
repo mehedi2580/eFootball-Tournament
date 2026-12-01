@@ -7,6 +7,7 @@ const config: Config = {
     extend: {
       colors: {
         border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         muted: {
@@ -37,6 +38,7 @@ const config: Config = {
         success: {
           DEFAULT: "hsl(var(--success))",
           foreground: "hsl(var(--success-foreground))",
+          text: "hsl(var(--success-text))",
         },
         accent: {
           DEFAULT: "hsl(var(--accent))",
@@ -46,6 +48,8 @@ const config: Config = {
           DEFAULT: "#EDBB00",
           light: "#FBBF24",
           soft: "#FEF9E7",
+          /* Darker gold for small graphics on light surfaces (3.71:1). */
+          dark: "#A67F00",
         },
         navy: {
           DEFAULT: "#0B1020",
@@ -75,6 +79,7 @@ const config: Config = {
         ],
       },
       borderRadius: {
+        xl: "1.25rem",
         lg: "1rem",
         md: "0.625rem",
         sm: "0.375rem",

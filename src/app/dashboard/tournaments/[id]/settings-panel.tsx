@@ -68,11 +68,11 @@ export function SettingsPanel({
     <div className="space-y-4">
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-sm">Visibility</CardTitle>
+          <CardTitle as="h2" className="text-sm">Visibility</CardTitle>
           <CardDescription>
             {isPublic
-              ? "Anyone with the code or link can view this tournament."
-              : "Only you can view this tournament's page."}
+              ? "Anyone with the code or link can view this tournament"
+              : "Only you can view this tournament's page"}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -85,7 +85,7 @@ export function SettingsPanel({
 
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-sm">Reset Tournament</CardTitle>
+          <CardTitle as="h2" className="text-sm">Reset Tournament</CardTitle>
           <CardDescription>
             Removes all groups, fixtures, and results, and returns the tournament to Registration. Participants
             are kept.
@@ -106,8 +106,8 @@ export function SettingsPanel({
 
       <Card className="border-destructive/40">
         <CardHeader className="pb-3">
-          <CardTitle className="text-sm text-destructive">Danger Zone</CardTitle>
-          <CardDescription>Permanently delete this tournament and all of its data.</CardDescription>
+          <CardTitle as="h2" className="text-sm text-destructive">Danger Zone</CardTitle>
+          <CardDescription>Permanently delete this tournament and all of its data</CardDescription>
         </CardHeader>
         <CardContent>
           <Button variant="destructive" className="gap-1.5" onClick={() => setConfirmDelete(true)} disabled={isPending}>

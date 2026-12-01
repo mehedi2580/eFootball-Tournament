@@ -109,7 +109,7 @@ function ScoreChip({ home, away, score }: { home: string; away: string; score: s
     <div className="flex items-center justify-between gap-2 rounded-sm bg-white/5 px-2.5 py-1.5 text-xs">
       <span className="min-w-0 truncate">
         <span className={homeScore > awayScore ? "text-white" : "text-white/50"}>{home}</span>
-        <span className="text-white/30"> · </span>
+        <span className="text-white/30" aria-hidden="true"> · </span>
         <span className={awayScore > homeScore ? "text-white" : "text-white/50"}>{away}</span>
       </span>
       <span className="shrink-0 font-mono tabular-nums text-white">{score}</span>
@@ -127,25 +127,26 @@ function HeroPreview() {
             EFO-8K4P2
           </span>
         </p>
-        <p className="text-xs text-white/40">Sample preview</p>
+        <p className="text-xs text-white/60">Sample preview</p>
       </div>
 
       <table className="mt-3 w-full text-xs">
+        <caption className="sr-only">Sample group standings</caption>
         <thead>
-          <tr className="border-b border-white/10 text-left text-white/40">
-            <th className="py-1.5 pr-2 font-medium">#</th>
-            <th className="py-1.5 pr-2 font-medium">Player</th>
-            <th className="py-1.5 text-center font-medium">P</th>
-            <th className="py-1.5 text-center font-medium">W</th>
-            <th className="py-1.5 text-center font-medium">D</th>
-            <th className="py-1.5 text-center font-medium">L</th>
-            <th className="py-1.5 text-center font-medium">Pts</th>
+          <tr className="border-b border-white/10 text-left text-white/60">
+            <th scope="col" className="py-1.5 pr-2 font-medium">#</th>
+            <th scope="col" className="py-1.5 pr-2 font-medium">Player</th>
+            <th scope="col" className="py-1.5 text-center font-medium">P</th>
+            <th scope="col" className="py-1.5 text-center font-medium">W</th>
+            <th scope="col" className="py-1.5 text-center font-medium">D</th>
+            <th scope="col" className="py-1.5 text-center font-medium">L</th>
+            <th scope="col" className="py-1.5 text-center font-medium">Pts</th>
           </tr>
         </thead>
         <tbody>
           {previewStandings.map((r, i) => (
             <tr key={r.name} className="border-b border-white/5 last:border-0">
-              <td className="py-1.5 pr-2 text-white/40">{i + 1}</td>
+              <td className="py-1.5 pr-2 text-white/60">{i + 1}</td>
               <td className={`py-1.5 pr-2 font-medium ${i < 2 ? "text-white" : "text-white/60"}`}>
                 {r.name}
               </td>
@@ -164,7 +165,7 @@ function HeroPreview() {
       <div className="mt-4 space-y-3">
         {previewBracket.map((r) => (
           <div key={r.round}>
-            <p className="mb-1.5 text-xs font-medium text-white/40">{r.round}</p>
+            <p className="mb-1.5 text-xs font-medium text-white/60">{r.round}</p>
             <div className="grid gap-1.5 sm:grid-cols-2">
               {r.matches.map(([home, away, score]) => (
                 <ScoreChip key={`${home}-${away}`} home={home} away={away} score={score} />
@@ -187,10 +188,10 @@ export default async function HomePage() {
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         {/* Hero */}
         <section className="container-app pt-6 sm:pt-10">
-          <div className="relative overflow-hidden rounded-[20px] bg-navy px-6 py-12 sm:px-12 sm:py-16">
+          <div className="relative overflow-hidden rounded-xl bg-navy px-6 py-12 sm:px-12 sm:py-16">
             {/* Pitch-line decoration */}
             <svg
               className="pointer-events-none absolute inset-0 h-full w-full text-white/[0.05]"
@@ -295,7 +296,7 @@ export default async function HomePage() {
         {/* How it works */}
         <section className="container-app pb-20">
           <Reveal>
-            <div className="rounded-[20px] bg-muted/60 px-6 py-10 sm:px-10">
+            <div className="rounded-xl bg-muted/60 px-6 py-10 sm:px-10">
               <p className="text-xs font-medium text-primary">How it works</p>
               <h2 className="mt-2 text-2xl font-medium tracking-tight sm:text-3xl">
                 Three steps to kick off

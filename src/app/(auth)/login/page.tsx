@@ -13,22 +13,22 @@ export default function LoginPage({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Welcome back</CardTitle>
-        <CardDescription>Log in to manage your tournaments.</CardDescription>
+        <CardTitle as="h1">Log in</CardTitle>
+        <CardDescription>Log in to manage your tournaments</CardDescription>
       </CardHeader>
       <CardContent>
         {searchParams.registered && (
-          <p className="mb-4 rounded-md bg-success/10 px-3 py-2 text-sm text-success">
+          <p className="mb-4 rounded-md bg-success/10 px-3 py-2 text-sm text-success-text">
             Account created. You can now log in.
           </p>
         )}
         {searchParams.reset && (
-          <p className="mb-4 rounded-md bg-success/10 px-3 py-2 text-sm text-success">
+          <p className="mb-4 rounded-md bg-success/10 px-3 py-2 text-sm text-success-text">
             Password updated. You can now log in.
           </p>
         )}
         {searchParams["email-changed"] && (
-          <p className="mb-4 rounded-md bg-success/10 px-3 py-2 text-sm text-success">
+          <p className="mb-4 rounded-md bg-success/10 px-3 py-2 text-sm text-success-text">
             Email updated. Please sign in with your new email.
           </p>
         )}

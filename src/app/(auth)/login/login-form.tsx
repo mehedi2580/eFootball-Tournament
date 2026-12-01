@@ -47,15 +47,19 @@ export function LoginForm() {
     <form onSubmit={onSubmit} className="space-y-4">
       <div>
         <Label htmlFor="email">Email</Label>
-        <Input id="email" name="email" type="email" required className="mt-1.5" placeholder="you@example.com" />
+        <Input id="email" name="email" type="email" required autoComplete="email" className="mt-1.5" placeholder="you@example.com" />
       </div>
       <div>
         <Label htmlFor="password">Password</Label>
-        <Input id="password" name="password" type="password" required className="mt-1.5" />
+        <Input id="password" name="password" type="password" required autoComplete="current-password" className="mt-1.5" />
       </div>
-      {error && <p className="text-sm text-destructive">{error}</p>}
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
       <Button type="submit" className="w-full" loading={loading}>
-        {loading ? "Logging in..." : "Log In"}
+        {loading ? "Logging in…" : "Log In"}
       </Button>
     </form>
   );

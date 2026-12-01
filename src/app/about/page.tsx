@@ -61,10 +61,10 @@ export default function AboutPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         {/* Hero */}
         <section className="container-app pt-6 sm:pt-10">
-          <div className="relative overflow-hidden rounded-[20px] bg-navy px-6 py-12 sm:px-12 sm:py-16">
+          <div className="relative overflow-hidden rounded-xl bg-navy px-6 py-12 sm:px-12 sm:py-16">
             <div className="relative flex flex-col items-center text-center">
               {/* Profile photo served from X's CDN (the @0xZeroBit avatar).
                   Plain <img>: the repo's push route only accepts UTF-8 text
@@ -211,7 +211,7 @@ export default function AboutPage() {
                         : {})}
                       className="mt-4 text-sm font-medium text-primary hover:underline"
                     >
-                      {p.linkText} →
+                      {p.linkText}
                     </Link>
                   )}
                 </div>

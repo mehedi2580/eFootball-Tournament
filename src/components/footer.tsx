@@ -3,13 +3,14 @@ import { Logo } from "@/components/logo";
 import { LogoutButton } from "@/components/logout-button";
 import { getCurrentUser } from "@/lib/session";
 
-const linkClass = "text-foreground/80 transition-colors hover:text-primary";
+const linkClass =
+  "inline-block py-1 text-foreground/80 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
 const headingClass = "mb-3 text-xs font-medium text-muted-foreground";
 
 export async function Footer() {
   const user = await getCurrentUser();
   return (
-    <footer className="mt-12 rounded-t-[20px] border-t border-border bg-card">
+    <footer className="mt-12 rounded-t-xl border-t border-border bg-card">
       <div className="container-app py-10 sm:py-12">
         <div className="flex flex-col gap-8 sm:flex-row sm:justify-between">
           <div className="max-w-xs space-y-3">

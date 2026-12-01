@@ -10,8 +10,8 @@ export default function ResetPasswordPage({ searchParams }: { searchParams: { to
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Choose a new password</CardTitle>
-        <CardDescription>Enter a new password for your account.</CardDescription>
+        <CardTitle as="h1">Choose a new password</CardTitle>
+        <CardDescription>Enter a new password for your account</CardDescription>
       </CardHeader>
       <CardContent>
         {token ? (

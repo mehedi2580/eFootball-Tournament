@@ -16,6 +16,7 @@ export function LogoutButton({
       variant="ghost"
       size="sm"
       className={className}
+      aria-label="Log out"
       onClick={() => signOut({ callbackUrl: "/" })}
     >
       <LogOut className="h-4 w-4" />
